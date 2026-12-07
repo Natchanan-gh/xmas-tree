@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ต้นคริสต์มาสคำอวยพร</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&family=Pridi:wght@300;400&family=Sriracha&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#f6f4ef;--tx:#1f2a25;--mut:#8a8f89;--tree:#2f6f4e;--tree2:#3b8460;--orn:#ffffff;--shadow:#0000001f;--line:#00000014;--sheet:#fffdf9;--acc:#c8402f;--stage:#1d2b26;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101815;--tx:#ecefe9;--mut:#7d8a83;--tree:#2f6f4e;--tree2:#3b8460;--orn:#26332e;--shadow:#00000066;--line:#ffffff14;--sheet:#17211d;--acc:#e0523f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101815;--tx:#ecefe9;--mut:#7d8a83;--orn:#26332e;--shadow:#00000066;--line:#ffffff14;--sheet:#17211d;--acc:#e0523f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font-family:'Pridi','Sarabun',system-ui,sans-serif;font-weight:300;overflow-x:hidden}
+main{max-width:520px;margin:0 auto;padding:28px 20px 120px;text-align:center}
+h1{font-weight:300;font-size:1.25rem;letter-spacing:.18em;margin:0;text-transform:uppercase}
+.sub{color:var(--mut);font-size:.85rem;margin:6px 0 0}
+svg#tree{width:100%;max-width:400px;height:auto;display:block;margin:10px auto 0;touch-action:manipulation}
+.orn{cursor:pointer}
+.orn .b{fill:var(--orn);filter:drop-shadow(0 1px 3px var(--shadow))}
+.orn text{font-size:20px;text-anchor:middle;dominant-baseline:central;user-select:none}
+.orn:hover .b{stroke:var(--acc);stroke-width:1.5}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.new{animation:pop .5s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+#status{color:var(--mut);font-size:.8rem;margin-top:6px;min-height:1.2em}
+.fab{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px;z-index:5}
+button{font:inherit;font-weight:400;cursor:pointer;border:0;border-radius:999px;padding:12px 22px;background:var(--tx);color:var(--bg);box-shadow:0 4px 16px var(--shadow)}
+button.ghost{background:var(--sheet);color:var(--tx);border:1px solid var(--line);padding:12px 16px}
+button:disabled{opacity:.5}
+.list{margin-top:34px;text-align:left}
+.list h2{font-weight:300;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.item{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.item .i{font-size:20px}.item .t{word-break:break-word;font-size:.98rem}.item .n{font-size:.75rem;color:var(--mut);margin-top:2px}
+.item .t{border-radius:0}
+.modal{position:fixed;inset:0;z-index:20;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.modal.center{align-items:center;padding:20px}
+.hide{display:none}
+.sheet{background:var(--sheet);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));text-align:left}
+.modal.center .sheet{border-radius:24px;max-width:340px;text-align:center}
+.sheet h3{margin:0 0 14px;font-weight:300;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+label{display:block;font-size:.75rem;color:var(--mut);margin:16px 0 6px}
+input[type=text],textarea{width:100%;font:inherit;font-weight:300;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--tx);outline:0;border-radius:0}
+input:focus,textarea:focus{border-bottom-color:var(--tx)}
+textarea{resize:none;height:64px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{width:40px;height:40px;font-size:20px;display:grid;place-items:center;border-radius:50%;background:transparent;border:1px solid var(--line);padding:0;box-shadow:none;color:inherit}
+.chip.on{border-color:var(--tx);background:var(--line)}
+.dot{width:26px;height:26px;border-radius:50%;padding:0;border:2px solid var(--sheet);box-shadow:0 0 0 1px var(--line)}
+.dot.on{box-shadow:0 0 0 2px var(--tx)}
+.fnt{padding:6px 14px;font-size:.95rem;background:transparent;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.fnt.on{border-color:var(--tx)}
+.preview,.wishcard{background:var(--stage);border-radius:16px;padding:16px;margin-top:16px;word-break:break-word;font-size:1.1rem;line-height:1.5;min-height:56px}
+.hint{font-size:.75rem;color:var(--mut);margin-top:10px}
+.acts{display:flex;gap:8px;margin-top:18px}
+.acts button{flex:1}
+.wishcard{text-align:center;font-size:1.25rem;margin-top:0}
+.wishcard .big{font-size:36px;margin-bottom:6px}
+.wishcard .by{font-size:.8rem;color:#9fb0a7;margin-top:10px;font-family:'Pridi',sans-serif}
+#qrbox{background:#fff;padding:12px;border-radius:14px;display:inline-block;margin:6px 0}
+.u{font-size:.7rem;color:var(--mut);word-break:break-all;margin:8px 0 14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Wish Tree</h1>
+  <p class="sub">แขวนคำอวยพรของคุณบนต้นคริสต์มาส</p>
+  <svg id="tree" viewBox="0 0 400 500" aria-label="ต้นคริสต์มาส"></svg>
+  <div id="status">กำลังโหลด…</div>
+  <div class="list"><h2>ล่าสุด</h2><div id="list"></div></div>
+</main>
+<div class="fab">
+  <button id="openForm">＋ เพิ่มคำอวยพร</button>
+  <button class="ghost" id="openQr" aria-label="QR code">QR</button>
+</div>
+
+<div class="modal hide" id="formModal"><div class="sheet">
+  <h3>คำอวยพรใหม่</h3>
+  <div class="row" id="icons"></div>
+  <label>ข้อความ</label>
+  <textarea id="text" maxlength="120" placeholder="เขียนอะไรก็ได้…"></textarea>
+  <label>สี</label><div class="row" id="colors"></div>
+  <label>ตัวอักษร</label><div class="row" id="fonts"></div>
+  <label>ชื่อ (ไม่ใส่ก็ได้)</label>
+  <input type="text" id="name" maxlength="20">
+  <div class="preview" id="preview"></div>
+  <div class="hint" id="posHint">แตะบนต้นไม้เพื่อเลือกตำแหน่ง หรือปล่อยว่างให้สุ่ม</div>
+  <div class="acts"><button class="ghost" id="cancel">ปิด</button><button id="send">แขวนเลย</button></div>
+</div></div>
+
+<div class="modal center hide" id="modal"><div class="sheet" id="card"></div></div>
+
+<script>
+(function(){
+var ICONS=['⭐','🔔','🎁','🍬','❄️','🦌','🧦','❤️','🎅','⛄','🕯️','🍪','🎀','🌟','🧸','🔮'];
+var COLORS=['#ffffff','#ffd166','#ff9fb2','#7ae7c7','#8ecbff','#ffb347'];
+var FONTS=[['Mali','น่ารัก'],['Pridi','เรียบ'],['Sriracha','ลายมือ']];
+var sel={icon:ICONS[0],color:COLORS[0],font:FONTS[0][0],x:null,y:null};
+var svg=document.getElementById('tree'),NS='http://www.w3.org/2000/svg';
+var $=function(id){return document.getElementById(id)};
+/* ===== ตั้งค่า: ใส่ URL ของ Firebase Realtime Database (ไม่มี / ท้ายสุด) ===== */
+var DB_URL='https://christmas-tree-abf26-default-rtdb.asia-southeast1.firebasedatabase.app';
+/* ============================================================================ */
+var wishes={},firstLoad=true;
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+
+/* tree: flat tiers */
+[[40,170,92,'var(--tree2)'],[100,270,135,'var(--tree)'],[170,390,175,'var(--tree2)']].forEach(function(t){
+  var top=t[0],bot=t[1],hw=t[2];
+  el('path',{d:'M200 '+top+' L'+(200-hw)+' '+bot+' Q200 '+(bot+16)+' '+(200+hw)+' '+bot+' Z',fill:t[3],'stroke-linejoin':'round'},svg);
+});
+el('rect',{x:184,y:392,width:32,height:44,rx:3,fill:'#8a5a34'},svg);
+el('ellipse',{cx:200,cy:448,rx:70,ry:7,fill:'var(--line)'},svg);
+var star=el('text',{x:200,y:34,'text-anchor':'middle','font-size':'30','dominant-baseline':'central'},svg);star.textContent='⭐';
+var layer=el('g',{},svg);
+var marker=el('circle',{r:15,fill:'none',stroke:'var(--acc)','stroke-width':2,'stroke-dasharray':'4 4'},svg);marker.style.display='none';
+
+function inTree(x,y){ if(y<85||y>395)return false; var hw=Math.min((y-40)*0.72,190); return Math.abs(x-200)<=hw-20; }
+function randPos(){ for(var k=0;k<200;k++){var y=90+Math.random()*300,x=200+(Math.random()*2-1)*170; if(inTree(x,y))return{x:x,y:y}} return {x:200,y:250}; }
+
+svg.addEventListener('click',function(e){
+  if($('formModal').classList.contains('hide'))return;
+  var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+  var p=pt.matrixTransform(svg.getScreenCTM().inverse());
+  if(!inTree(p.x,p.y))return;
+  sel.x=p.x;sel.y=p.y;marker.setAttribute('cx',p.x);marker.setAttribute('cy',p.y);marker.style.display='';
+  $('posHint').textContent='เลือกตำแหน่งแล้ว ✓';
+});
+
+function drawOrn(id,w,isNew){
+  var old=svg.querySelector('[data-id="'+id+'"]');if(old)old.remove();
+  var gEl=el('g',{class:'orn','data-id':id,transform:'translate('+w.x+' '+w.y+')'},layer);
+  var inner=el('g',{class:isNew?'new':''},gEl);
+  el('circle',{r:15,class:'b'},inner);
+  var t=el('text',{},inner);t.textContent=w.icon;
+  gEl.addEventListener('click',function(ev){ev.stopPropagation();showWish(w)});
+}
+function showWish(w){
+  var c=$('card');c.textContent='';
+  var box=document.createElement('div');box.className='wishcard';
+  var b=document.createElement('div');b.className='big';b.textContent=w.icon;box.appendChild(b);
+  var m=document.createElement('div');m.textContent=w.text;m.style.color=w.color;m.style.fontFamily="'"+w.font+"',sans-serif";box.appendChild(m);
+  var by=document.createElement('div');by.className='by';by.textContent='— '+(w.name||'ไม่ระบุชื่อ');box.appendChild(by);
+  c.appendChild(box);
+  var x=document.createElement('button');x.className='ghost';x.style.marginTop='14px';x.textContent='ปิด';x.onclick=function(){$('modal').classList.add('hide')};c.appendChild(x);
+  $('modal').classList.remove('hide');
+}
+$('modal').addEventListener('click',function(e){if(e.target===this)this.classList.add('hide')});
+
+function renderList(){
+  var arr=Object.keys(wishes).map(function(k){return wishes[k]}).sort(function(a,b){return b.t-a.t}).slice(0,30);
+  var L=$('list');L.textContent='';
+  if(!arr.length){var h=document.createElement('div');h.className='hint';h.textContent='ยังไม่มีคำอวยพร มาเป็นคนแรกกัน';L.appendChild(h);return}
+  arr.forEach(function(w){
+    var d=document.createElement('div');d.className='item';
+    var i=document.createElement('div');i.className='i';i.textContent=w.icon;
+    var b=document.createElement('div');
+    var t=document.createElement('div');t.className='t';t.textContent=w.text;
+    var n=document.createElement('div');n.className='n';n.textContent=w.name||'ไม่ระบุชื่อ';
+    b.appendChild(t);b.appendChild(n);d.appendChild(i);d.appendChild(b);
+    d.onclick=function(){showWish(w)};L.appendChild(d);
+  });
+}
+function sanitize(d,id){
+  if(!d||typeof d.text!=='string')return null;
+  var x=Number(d.x),y=Number(d.y);if(!isFinite(x)||!isFinite(y))return null;
+  return{id:id,x:x,y:y,icon:ICONS.indexOf(d.icon)>=0?d.icon:'⭐',text:d.text.slice(0,120),
+    color:COLORS.indexOf(d.color)>=0?d.color:'#ffffff',
+    font:FONTS.some(function(f){return f[0]===d.font})?d.font:'Mali',
+    name:String(d.name||'').slice(0,20),t:Number(d.t)||0};
+}
+function addWish(id,w,isNew){wishes[id]=w;drawOrn(id,w,isNew)}
+
+ICONS.forEach(function(ic,i){var b=document.createElement('button');b.type='button';b.className='chip'+(i?'':' on');b.textContent=ic;
+  b.onclick=function(){sel.icon=ic;[].forEach.call($('icons').children,function(c){c.classList.toggle('on',c===b)});upd()};$('icons').appendChild(b)});
+COLORS.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.className='dot'+(i?'':' on');b.style.background=c;b.setAttribute('aria-label','สี '+c);
+  b.onclick=function(){sel.color=c;[].forEach.call($('colors').children,function(x){x.classList.toggle('on',x===b)});upd()};$('colors').appendChild(b)});
+FONTS.forEach(function(f,i){var b=document.createElement('button');b.type='button';b.className='fnt'+(i?'':' on');b.textContent=f[1];b.style.fontFamily="'"+f[0]+"',sans-serif";
+  b.onclick=function(){sel.font=f[0];[].forEach.call($('fonts').children,function(x){x.classList.toggle('on',x===b)});upd()};$('fonts').appendChild(b)});
+function upd(){var p=$('preview');p.textContent=sel.icon+'  '+($('text').value||'ตัวอย่างคำอวยพร');p.style.color=sel.color;p.style.fontFamily="'"+sel.font+"',sans-serif"}
+$('text').addEventListener('input',upd);upd();
+$('openForm').onclick=function(){$('formModal').classList.remove('hide');$('formModal').style.background='transparent';$('formModal').style.pointerEvents='none';$('formModal').firstElementChild.style.pointerEvents='auto';setTimeout(function(){$('text').focus()},50)};
+$('cancel').onclick=function(){$('formModal').classList.add('hide');marker.style.display='none'};
+
+$('send').onclick=async function(){
+  var text=$('text').value.trim();
+  if(!text){$('text').focus();return}
+  var pos=(sel.x!=null)?{x:sel.x,y:sel.y}:randPos();
+  var w={icon:sel.icon,text:text,color:sel.color,font:sel.font,name:$('name').value.trim(),x:Math.round(pos.x),y:Math.round(pos.y),t:Date.now()};
+  var id='w'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  var btn=this;btn.disabled=true;
+  try{
+    var r=await fetch(DB_URL+'/wishes/'+id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(w)});
+    if(!r.ok)throw new Error('http '+r.status);
+    $('text').value='';sel.x=sel.y=null;marker.style.display='none';upd();
+    $('formModal').classList.add('hide');
+  }catch(err){$('posHint').textContent='ส่งไม่สำเร็จ ลองใหม่อีกครั้ง'}
+  btn.disabled=false;
+};
+
+$('openQr').onclick=function(){
+  var c=$('card');c.textContent='';
+  var h=document.createElement('h3');h.textContent='สแกนเพื่อร่วมสนุก';c.appendChild(h);
+  var box=document.createElement('div');box.id='qrbox';c.appendChild(box);
+  try{new QRCode(box,{text:location.href.split('#')[0],width:190,height:190,correctLevel:QRCode.CorrectLevel.M})}catch(e){box.textContent='สร้าง QR ไม่ได้'}
+  var u=document.createElement('div');u.className='u';u.textContent=location.href.split('#')[0];c.appendChild(u);
+  var x=document.createElement('button');x.className='ghost';x.textContent='ปิด';x.onclick=function(){$('modal').classList.add('hide')};c.appendChild(x);
+  $('modal').classList.remove('hide');
+};
+
+function rm(id){delete wishes[id];var o=svg.querySelector('[data-id="'+id+'"]');if(o)o.remove()}
+function setOne(id,data){
+  if(data===null||data===undefined){rm(id);return}
+  var w=sanitize(data,id);if(!w)return;
+  var isNew=!firstLoad&&!wishes[id];addWish(id,w,isNew);
+}
+function apply(path,data,merge){
+  if(path==='/'){
+    var inc=data||{};
+    if(!merge)Object.keys(wishes).forEach(function(id){if(!(id in inc))rm(id)});
+    Object.keys(inc).forEach(function(id){setOne(id,inc[id])});
+  }else{setOne(path.split('/')[1],data)}
+  firstLoad=false;renderList();
+  var n=Object.keys(wishes).length;
+  $('status').textContent=n?(n+' คำอวยพรบนต้นไม้'):'ต้นไม้ยังโล่ง มาแขวนอันแรกกัน';
+}
+function connect(){
+  if(DB_URL.indexOf('YOUR-PROJECT')>-1){$('status').textContent='ยังไม่ได้ตั้งค่า DB_URL ในโค้ด';return}
+  var es=new EventSource(DB_URL+'/wishes.json');
+  es.addEventListener('put',function(e){var m=JSON.parse(e.data);apply(m.path,m.data,false)});
+  es.addEventListener('patch',function(e){var m=JSON.parse(e.data);apply(m.path,m.data,true)});
+  es.onerror=function(){if(firstLoad)$('status').textContent='เชื่อมต่อไม่ได้ ตรวจสอบ DB_URL และ Rules'};
+}
+renderList();connect();
+})();
+</script>
+</body>
+</html>
